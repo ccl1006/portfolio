@@ -13,6 +13,7 @@
   --accent-soft: #e3e8e2;
   --stone: var(--sand-soft);
   --radius: 20px;
+  --serif: "Fraunces", "Noto Serif TC", Georgia, serif;
   --font: "Manrope", "Noto Sans TC", system-ui, sans-serif;
   --pad: clamp(1.25rem, 5vw, 4.5rem);
   --max: 1200px;
@@ -63,9 +64,13 @@ main > section { max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: au
   padding: clamp(2.5rem, 7vw, 6rem) var(--pad) clamp(2rem, 5vw, 4rem);
 }
 .eyebrow { color: var(--accent); font-weight: 600; font-size: .95rem; margin-bottom: 1.25rem; }
-.hero__title { font-weight: 300; font-size: clamp(2.75rem, 6.4vw, 5.5rem); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.hero__title { font-weight: 400; font-size: clamp(3.25rem, 7.5vw, 6.5rem); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .hero__title span { font-weight: 600; }
-.hero__intro { max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--muted); margin-top: 1.75rem; }
+.hero__sub { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; color: var(--accent-dark); margin-top: 1.25rem; letter-spacing: -.01em; }
+.nw { white-space: nowrap; }
+@media (max-width: 1180px) { .hero__sub .dot { display: none; } .hero__sub .nw { display: block; } }
+.dot { color: var(--sand); margin: 0 .35em; }
+.hero__intro { max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.1rem); color: var(--muted); margin-top: 1.25rem; }
 .hero__actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2.25rem; }
 .hero__photo { position: relative; width: 100%; max-width: 400px; justify-self: end; }
 .hero__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 28px; }
@@ -204,3 +209,141 @@ main > section { max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: au
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== ABOUT FACTS ===== */
+.facts { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.facts span { color: var(--muted); font-size: .92rem; }
+.facts strong { font-weight: 500; text-align: right; }
+
+/* ===== RESUME ===== */
+.resume__head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; }
+.resume__head > div { display: grid; gap: .75rem; }
+.resume__block { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+.resume__label { font-size: 1.05rem; font-weight: 600; color: var(--accent-dark); }
+.resume .timeline { border-top: 0; }
+.resume .timeline__item { grid-template-columns: 11rem minmax(0, 1fr); padding: 0 0 1.75rem; border-bottom: 0; }
+.resume .timeline__item:last-child { padding-bottom: 0; }
+.timeline__item h4 { font-weight: 600; font-size: 1.2rem; letter-spacing: -.01em; }
+.resume .edu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skill-group h4 { font-size: .95rem; font-weight: 600; margin-bottom: 1rem; }
+@media (max-width: 960px) {
+  .resume__block { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+@media (max-width: 760px) {
+  .resume .timeline__item { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .resume .edu { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== 標題字體：襯線 + 斜體強調 ===== */
+.nav__logo { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; letter-spacing: -.01em; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 600; }
+.hero__title { font-family: var(--serif); font-weight: 350; font-size: clamp(3.75rem, 8.5vw, 7.5rem); line-height: .98; letter-spacing: -.025em; font-variation-settings: "opsz" 144; }
+.hero__title em, .section__head h2 em, .contact__title em { font-style: italic; font-weight: 300; color: var(--sand-text); }
+.hero__sub { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(1.25rem, 1.9vw, 1.6rem); color: var(--accent-dark); letter-spacing: 0; }
+.hero__sub .dot { font-style: normal; }
+.section__head h2 { font-family: var(--serif); font-weight: 350; letter-spacing: -.02em; font-variation-settings: "opsz" 144; }
+.stat strong { font-family: var(--serif); font-weight: 300; letter-spacing: -.02em; }
+.case__title { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.case--feature .case__title { font-weight: 350; }
+.case__metrics strong { font-family: var(--serif); font-weight: 400; }
+.about__lead { font-family: var(--serif); font-weight: 350; }
+.about__lead em { font-style: italic; font-weight: 400; color: var(--sand-text); }
+.contact__title { font-family: var(--serif); font-weight: 300; }
+.contact__title em { color: var(--sand); }
+.resume__label { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; font-style: italic; }
+
+/* ===== 副標：加重份量，固定兩行 ===== */
+.hero__sub { font-weight: 500; font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.2; color: var(--accent-dark); margin-top: 1.5rem; padding-left: 1.1rem; border-left: 3px solid var(--sand); border-radius: 0; }
+.hero__sub .nw { display: block; }
+.hero__sub .dot { display: none; }
+.hero__intro { margin-top: 1.5rem; }
+@media (max-width: 600px) { .hero__sub { font-size: 1.35rem; } .hero__sub .nw { white-space: normal; } }
+
+.hero__intro { max-width: 54ch; }
+.hero__intro strong { color: var(--ink); font-weight: 600; }
+
+/* ===== 去背大頭照 + 拱門背景 ===== */
+.hero__photo { position: relative; display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 4 / 5; isolation: isolate; }
+.hero__photo::before { content: ""; position: absolute; inset: 14% -3% 0 -3%; z-index: -1; border-radius: 999px 999px 24px 24px; background: var(--accent-soft); }
+.hero__photo::after { content: ""; position: absolute; width: 34%; aspect-ratio: 1; right: -2%; top: 8%; z-index: -2; border-radius: 50%; background: var(--sand-soft); }
+.hero__photo img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; object-position: center bottom; border-radius: 0 0 24px 24px; }
+@media (max-width: 760px) { .hero__photo { max-width: 260px; } .hero__photo::before { inset: 12% 2% 0 2%; } }
+
+/* ===== 數據列：三格 ===== */
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat strong small { font-family: var(--font); font-size: .95rem; font-weight: 500; color: var(--muted); margin-left: .4rem; letter-spacing: 0; }
+@media (max-width: 960px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .stats { grid-template-columns: minmax(0, 1fr); } .stat, .stat:first-child { padding: 1.5rem var(--pad); } }
+.stat span { max-width: 30ch; }
+
+/* ===== 數據加粗 ===== */
+.stat strong { font-weight: 600; font-size: clamp(2.6rem, 4.6vw, 3.75rem); letter-spacing: -.025em; }
+.stat span { max-width: 34ch; }
+
+/* ===== Resume 獨立頁面 ===== */
+body:not(.show-resume) #resume { display: none; }
+body.show-resume main > section:not(#resume):not(.contact) { display: none; }
+body.show-resume #resume { padding-top: clamp(2.5rem, 6vw, 4.5rem); animation: fade .5s var(--ease); }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: .95rem; color: var(--accent-dark); text-decoration: none; margin-bottom: .5rem; }
+.back-link:hover { color: var(--sand-text); }
+.nav__links a.is-current { color: var(--ink); }
+.resume__head h2 { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+
+/* ===== Resume：網頁版、簡潔無色塊 ===== */
+.resume__bar { max-width: var(--max); margin: 0 auto 1rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.cv { max-width: var(--max); margin: 0 auto; }
+.cv__head { padding-bottom: 2rem; border-bottom: 1px solid var(--ink); }
+.cv__head h2 { font-family: var(--serif); font-weight: 350; font-size: clamp(2.75rem, 6vw, 4.5rem); letter-spacing: -.02em; line-height: 1.05; }
+.cv__head h2 em { font-style: italic; font-weight: 300; color: var(--sand-text); }
+.cv__head p { color: var(--muted); margin-top: .75rem; }
+.cv__head a { color: var(--accent-dark); font-weight: 500; text-decoration: none; }
+.cv__head a:hover { text-decoration: underline; }
+.cv__sec { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 2rem; align-items: start; padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
+.cv__sec h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.35rem; color: var(--accent-dark); line-height: 1.3; }
+.cv__sec > :not(h3) { grid-column: 2; }
+.cv__sec h3 { grid-row: 1 / span 20; }
+.cv__item + .cv__item { margin-top: 1.75rem; }
+.cv__row { display: flex; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem; flex-wrap: wrap; }
+.cv__row strong { font-weight: 600; font-size: 1.1rem; }
+.cv__row em { font-style: normal; color: var(--accent-dark); font-weight: 500; }
+.cv__row span { white-space: nowrap; color: var(--muted); font-size: .92rem; }
+.cv ul { padding-left: 1.1rem; margin-top: .6rem; color: var(--muted); display: grid; gap: .35rem; max-width: 75ch; }
+.cv li::marker { color: var(--sand); }
+.cv__sec > p { color: var(--muted); }
+.cv__sec > p + p { margin-top: .4rem; }
+.cv__sec > p strong { color: var(--ink); font-weight: 600; }
+body.show-resume #resume { padding-bottom: 1rem; }
+@media (max-width: 760px) {
+  .cv__sec { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cv__sec h3 { grid-row: auto; margin-bottom: 1rem; }
+  .cv__sec > :not(h3) { grid-column: 1; }
+}
+
+/* ===== Resume 標題帶 ===== */
+.cv__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2rem; flex-wrap: wrap; background: var(--accent-dark); color: #f6f4ee; border: 0; border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); margin-bottom: .5rem; position: relative; overflow: hidden; isolation: isolate; }
+.cv__head::after { content: ""; position: absolute; width: 260px; aspect-ratio: 1; border-radius: 50%; background: var(--accent); right: -70px; top: -110px; z-index: -1; }
+.cv__kicker { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 600; color: var(--sand); margin: 0; }
+.cv__head h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(3.25rem, 8vw, 6rem); line-height: 1; letter-spacing: -.03em; color: #fbf9f4; margin-top: .5rem; }
+.cv__contact, .cv__contact a { color: #cfd8d1; font-weight: 400; font-size: 1rem; }
+.cv__contact { margin-top: 1rem; }
+.cv__contact a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
+.cv__contact a:hover { color: #fff; text-decoration-color: currentColor; }
+.cv__pdf { display: inline-flex; align-items: center; min-height: 48px; padding: .8rem 1.5rem; border-radius: 999px; background: var(--sand); color: var(--ink); font-weight: 600; text-decoration: none; transition: background .25s, transform .25s var(--ease); }
+.cv__pdf:hover { background: #d8b48a; transform: translateY(-2px); }
+.cv__sec h3 { color: var(--sand-text); font-size: 1.45rem; }
+.cv__sec { padding: 2.5rem 0; }
+.cv__head .cv__kicker { color: var(--sand); margin-top: 0; }
+.cv__head .cv__contact, .cv__head .cv__contact a { color: #d3dcd5; }
+.cv__head .cv__contact a:hover { color: #fff; }
+.cv__head .cv__pdf { color: var(--ink); }
+@media (max-width: 600px) { .cv__head::after { width: 150px; right: -60px; top: -70px; } }
+
+/* ===== Resume 標題：不用色塊，保留綠金配色 ===== */
+.cv__head { background: none; border-radius: 0; padding: 0 0 2.25rem; border-bottom: 2px solid var(--accent-dark); overflow: visible; }
+.cv__head::after { display: none; }
+.cv__head h2 { color: var(--accent-dark); }
+.cv__head .cv__contact, .cv__head .cv__contact a { color: var(--muted); }
+.cv__head .cv__contact a { text-decoration-color: var(--line); }
+.cv__head .cv__contact a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.cv__head .cv__kicker { color: var(--sand-text); }

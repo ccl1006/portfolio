@@ -12,7 +12,7 @@
 ## 新增一個作品
 
 在 `index.html` 複製一整個 `<article class="case">…</article>`，改標題與內容。
-`data-tags` 決定它出現在哪個篩選分類：`case`（課堂 case study）、`eng`（工程）、`writing`（寫作／傳播）。
+`data-tags` 決定它出現在哪個篩選分類：`usc`（USC case studies）、`research`（Consumer research）、`strategy`（Brand & strategy）。
 
 ## 發布到 GitHub Pages
 

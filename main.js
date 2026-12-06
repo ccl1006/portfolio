@@ -53,3 +53,22 @@ const nav = document.querySelector(".nav");
 const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// Resume 獨立頁面：網址是 #resume 時只顯示履歷
+const navResume = document.querySelector('.nav__links a[href="#resume"]');
+function route() {
+  const id = location.hash.slice(1);
+  const onResume = id === "resume";
+  const was = document.body.classList.contains("show-resume");
+  document.body.classList.toggle("show-resume", onResume);
+  if (navResume) navResume.classList.toggle("is-current", onResume);
+  if (onResume) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else if (was || id) {
+    const el = id && document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: was ? "instant" : "smooth" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }
+}
+window.addEventListener("hashchange", route);
+route();
