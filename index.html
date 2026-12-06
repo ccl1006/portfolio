@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alina Chen — Portfolio</title>
+  <meta name="description" content="Alina (Ching-Ling) Chen — M.S. Marketing (Marketing Analytics) at USC Marshall. Case studies, experience and skills." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#home" class="nav__logo">Alina Chen</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav__links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="hero__text">
+        <p class="eyebrow">Marketing Analytics · USC Marshall</p>
+        <h1 class="hero__title">Ching-Ling <span>“Alina”</span> Chen</h1>
+        <p class="hero__intro">
+          I turn consumer research and campaign data into brand strategy — from social content that lifts engagement to positioning built on what people actually want.
+        </p>
+        <div class="hero__actions">
+          <a href="#work" class="btn btn--solid">View case studies</a>
+          <a href="assets/resume.pdf" class="btn btn--line" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <img src="assets/alina.jpg" alt="Portrait of Alina Chen" width="900" height="1349" />
+      </figure>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-label="Highlights">
+      <div class="stat"><strong>700K+</strong><span>Users reached through optimized Facebook ad campaigns</span></div>
+      <div class="stat"><strong>+3.1%</strong><span>Average engagement lift on cross-brand social content</span></div>
+      <div class="stat"><strong>1st</strong><span>of 20 teams, NCCU Entrepreneurship Competition</span></div>
+      <div class="stat"><strong>560+</strong><span>Survey respondents analyzed across research projects</span></div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="section">
+      <div class="section__head">
+        <h2>Selected work</h2>
+        <p>Class case studies from USC Marshall, plus consumer research and strategy projects.</p>
+      </div>
+
+      <div class="filters" role="tablist">
+        <button class="filter is-active" data-filter="all">All</button>
+        <button class="filter" data-filter="usc">USC case studies</button>
+        <button class="filter" data-filter="research">Consumer research</button>
+        <button class="filter" data-filter="strategy">Brand &amp; strategy</button>
+      </div>
+
+      <div class="cases">
+        <!-- ===== USC CASE: ARCHER × LA28 ===== -->
+        <article class="case case--feature" data-tags="usc strategy">
+          <div class="case__meta"><span>USC Marshall</span><span>Case study</span></div>
+          <h3 class="case__title">Archer Aviation × LA28</h3>
+          <p class="case__summary">Campaign strategy connecting Archer's electric air taxis with the LA28 Olympic and Paralympic Games.</p>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body">
+              <p class="case__pending">Full write-up coming soon.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- ===== USC CASE: BIOTECH BEAUTY ===== -->
+        <article class="case" data-tags="usc strategy">
+          <div class="case__meta"><span>USC Marshall</span><span>Case study</span></div>
+          <h3 class="case__title">Biotech Beauty</h3>
+          <p class="case__summary">Brand and market strategy for a biotech-driven beauty brand.</p>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body"><p class="case__pending">Full write-up coming soon.</p></div>
+          </details>
+        </article>
+
+        <!-- ===== USC CASE: LENOVO ===== -->
+        <article class="case" data-tags="usc strategy">
+          <div class="case__meta"><span>USC Marshall</span><span>Case study</span></div>
+          <h3 class="case__title">Lenovo</h3>
+          <p class="case__summary">Marketing case study for Lenovo.</p>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body"><p class="case__pending">Full write-up coming soon.</p></div>
+          </details>
+        </article>
+
+        <!-- ===== USC CASE: EARTHMEAL ===== -->
+        <article class="case" data-tags="usc strategy">
+          <div class="case__meta"><span>USC Marshall</span><span>Case study</span></div>
+          <h3 class="case__title">Earthmeal × Earth Day</h3>
+          <p class="case__summary">Earth Day campaign concept for Earthmeal.</p>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body"><p class="case__pending">Full write-up coming soon.</p></div>
+          </details>
+        </article>
+
+        <!-- ===== RESEARCH: PERFUME ===== -->
+        <article class="case" data-tags="research">
+          <div class="case__meta"><span>NCCU · 2024</span><span>Consumer research</span></div>
+          <h3 class="case__title">Perfume Consumer Behavior &amp; Segmentation</h3>
+          <p class="case__summary">How personality shapes fragrance preference — and which personas a scent brand should target.</p>
+          <ul class="case__metrics">
+            <li><strong>102</strong>respondents</li>
+            <li><strong>6</strong>member team, led</li>
+            <li><strong>SPSS</strong>t-tests, correlation</li>
+          </ul>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body">
+              <h4>Challenge</h4>
+              <p>Understand whether personality traits predict fragrance preferences, and use that to sharpen product positioning.</p>
+              <h4>My role</h4>
+              <p>Team lead for a six-person group: research design, analysis and strategy recommendations.</p>
+              <h4>Approach</h4>
+              <p>Quantitative survey of 102 respondents, analyzed in SPSS with t-tests and correlation analysis.</p>
+              <h4>Outcome</h4>
+              <p>Identified key persona segments and translated them into targeted positioning strategies for scent marketing campaigns.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- ===== RESEARCH: COFFEE ===== -->
+        <article class="case" data-tags="research strategy">
+          <div class="case__meta"><span>NCCU</span><span>Brand strategy</span></div>
+          <h3 class="case__title">Specialty Coffee Differentiation</h3>
+          <p class="case__summary">A mixed-method study on how retail coffee chains can stand apart.</p>
+          <ul class="case__metrics">
+            <li><strong>179</strong>respondents</li>
+            <li><strong>Mixed</strong>focus groups + survey</li>
+            <li><strong>SPSS</strong>analysis</li>
+          </ul>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body">
+              <h4>Challenge</h4>
+              <p>Find meaningful points of difference for specialty coffee brands in a crowded retail market.</p>
+              <h4>Approach</h4>
+              <p>Combined focus-group insights with a quantitative survey of 179 respondents, analyzed in SPSS.</p>
+              <h4>Outcome</h4>
+              <p>Delivered brand positioning and actionable differentiation recommendations for retail coffee chains.</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- ===== STRATEGY: allREADy ===== -->
+        <article class="case case--wide case--sand" data-tags="strategy research">
+          <div class="case__meta"><span>NCCU · 2022</span><span>Competition</span></div>
+          <h3 class="case__title">allREADy — Gamified Reading Platform</h3>
+          <p class="case__summary">As CMO, built the go-to-market strategy for a reading platform designed to boost engagement.</p>
+          <ul class="case__metrics">
+            <li><strong>1st</strong>of 20 teams</li>
+            <li><strong>283</strong>survey responses</li>
+            <li><strong>CMO</strong>role</li>
+          </ul>
+          <details class="case__details">
+            <summary>Read the case study</summary>
+            <div class="case__body">
+              <h4>My role</h4>
+              <p>Chief Marketing Officer of team allREADy in the NCCU Entrepreneurship Competition.</p>
+              <h4>Approach</h4>
+              <p>Led the team to design marketing strategies grounded in 283 survey responses.</p>
+              <h4>Outcome</h4>
+              <p>Won first place among 20 competing teams.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+      <div class="section__head">
+        <h2>About</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="about__lead">I started in diplomacy and found my way to marketing through one question: <em>why do people choose what they choose?</em></p>
+          <p>After a B.A. in Diplomacy at National Chengchi University in Taipei, I worked in social media consulting and B2B marketing, then came to Los Angeles to study Marketing Analytics at USC Marshall. I like work where research, numbers and creative ideas meet.</p>
+        </div>
+        <div class="edu">
+          <div class="edu__item">
+            <span class="edu__year">2026 —</span>
+            <div>
+              <strong>M.S. Marketing (STEM)</strong>
+              <span>University of Southern California, Marshall School of Business · Marketing Analytics</span>
+            </div>
+          </div>
+          <div class="edu__item">
+            <span class="edu__year">2021 — 2025</span>
+            <div>
+              <strong>B.A. Diplomacy</strong>
+              <span>National Chengchi University, Taipei · GPA 3.83 / 4.3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="section__head">
+        <h2>Experience</h2>
+      </div>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <span class="timeline__date">Aug 2024 — Jan 2025</span>
+          <div>
+            <h3>Account Executive Intern</h3>
+            <p class="timeline__org">Humanoid Social Media Consulting · Taipei</p>
+            <ul>
+              <li>Created 5–10 cross-brand social content pieces a month, lifting average engagement 3.1% over a six-month benchmark.</li>
+              <li>Optimized low-budget Facebook ad campaigns with real-time tracking and audience targeting, reaching 700K+ users.</li>
+              <li>Analyzed monthly performance and market trends to pitch creative concepts tailored to each brand.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__date">Mar 2024 — Aug 2024</span>
+          <div>
+            <h3>Marketing Intern</h3>
+            <p class="timeline__org">IsCoolLab · Taipei</p>
+            <ul>
+              <li>Grew the company's LinkedIn presence with B2B content on industrial RPA, gaining 60+ organic followers in two months.</li>
+              <li>Designed a Likert-scale satisfaction survey and turned the feedback into process improvements for the engineering team.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__date">Sep 2022 — Jan 2023</span>
+          <div>
+            <h3>Corporate Visit Team</h3>
+            <p class="timeline__org">Career Month Organization, NCCU</p>
+            <ul>
+              <li>Organized corporate visits with the NCCU Career Development Center, averaging 35 attendees per event.</li>
+              <li>Scripted, hosted and edited interview videos, each with 500+ views and 200+ interactions.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <div class="section__head">
+        <h2>Skills</h2>
+      </div>
+      <div class="skills__grid">
+        <div class="skill-group">
+          <h3>Analytics</h3>
+          <ul class="chips"><li>SPSS</li><li>R</li><li>Excel — pivot tables, VLOOKUP, regression</li><li>VS Code</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Marketing</h3>
+          <ul class="chips"><li>Consumer research</li><li>Market segmentation</li><li>Social content</li><li>Paid social</li><li>Brand positioning</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="chips"><li>Mandarin — native</li><li>English — fluent</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact">
+      <div class="contact__inner">
+        <h2 class="contact__title">Let's work together.</h2>
+        <p class="contact__text">Open to marketing, brand strategy and analytics opportunities in Los Angeles and beyond.</p>
+        <div class="contact__links">
+          <a href="mailto:cchen612@usc.edu">cchen612@usc.edu</a>
+          <a href="https://www.linkedin.com/in/ching-ling-chen" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="assets/resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Ching-Ling “Alina” Chen</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
