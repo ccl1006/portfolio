@@ -477,3 +477,33 @@ body.has-view .view.is-active { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
 .cp__result { margin-bottom: 1rem; }
 .cp__role { gap: 1rem; }
 .cp__role li { max-width: 68ch; }
+
+/* ===== NCCU 區塊 ===== */
+.work__sub { margin: clamp(3.5rem, 7vw, 5rem) 0 1.75rem; padding-top: 2rem; border-top: 1px solid var(--line); display: flex; align-items: baseline; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.work__sub h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.02em; }
+.work__sub p { color: var(--muted); }
+.case__cover--white { background: #fff; }
+.case__cover--white img { object-fit: contain; }
+.case--wide .case__cover { aspect-ratio: 21 / 9; }
+
+/* ===== NCCU：allREADy 橫向大卡 + 兩欄 ===== */
+.cases--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case--feature-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 0; overflow: hidden; }
+.case--feature-row .case__cover { margin: 0; border-radius: 0; aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--line); background: #f3f3f3; }
+.case--feature-row .case__cover img { object-fit: contain; }
+.case--feature-row .case__text { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.case--feature-row .case__title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+@media (max-width: 760px) {
+  .cases--two { grid-template-columns: minmax(0, 1fr); }
+  .case--feature-row { grid-template-columns: minmax(0, 1fr); }
+  .case--feature-row .case__cover { border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 5 / 2; }
+}
+.cp__hero--contain { object-fit: contain; background: #f3f3f3; aspect-ratio: 5 / 2; }
+.cp__hero--frame { aspect-ratio: auto; object-fit: initial; border: 0; background: none; }
+.case--feature-row .case__cover { background: #334b4f; }
+.case--feature-row .case__cover img { object-fit: cover; }
+.case--feature-row .case__cover { background: #33494c; display: flex; align-items: center; }
+.case--feature-row .case__cover img { object-fit: contain; height: auto; }
+.case--feature-row .case__cover { background: #f3f3f3; }
+.case--feature-row .case__cover img { object-fit: cover; height: 100%; }
+.case--feature-row .case__cover img { object-fit: contain; height: auto; }
