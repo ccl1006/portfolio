@@ -28,7 +28,7 @@ filters.forEach((btn) =>
 );
 
 // 捲動進場動畫
-const revealTargets = document.querySelectorAll(".section__head, .case, .stat, .timeline__item, .skill-group, .about__grid, .contact__inner");
+const revealTargets = document.querySelectorAll(".section__head, .case, .stat, .timeline__item, .skill-group, .city, .offclock figure, .contact__inner");
 revealTargets.forEach((el) => el.classList.add("reveal"));
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(
@@ -54,19 +54,21 @@ const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// Resume 獨立頁面：網址是 #resume 時只顯示履歷
+// 獨立頁面（Resume、各個 case study）：網址是 #resume 或 #case-xxx 時只顯示該頁
+const views = document.querySelectorAll(".view");
 const navResume = document.querySelector('.nav__links a[href="#resume"]');
 function route() {
   const id = location.hash.slice(1);
-  const onResume = id === "resume";
-  const was = document.body.classList.contains("show-resume");
-  document.body.classList.toggle("show-resume", onResume);
-  if (navResume) navResume.classList.toggle("is-current", onResume);
-  if (onResume) {
+  const target = id && document.getElementById(id);
+  const isView = !!(target && target.classList.contains("view"));
+  const was = document.body.classList.contains("has-view");
+  views.forEach((v) => v.classList.toggle("is-active", isView && v === target));
+  document.body.classList.toggle("has-view", isView);
+  if (navResume) navResume.classList.toggle("is-current", id === "resume");
+  if (isView) {
     window.scrollTo({ top: 0, behavior: "instant" });
   } else if (was || id) {
-    const el = id && document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: was ? "instant" : "smooth" });
+    if (target) target.scrollIntoView({ behavior: was ? "instant" : "smooth" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
