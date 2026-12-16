@@ -24,6 +24,8 @@ filters.forEach((btn) =>
       const tags = c.dataset.tags.split(" ");
       c.classList.toggle("is-hidden", f !== "all" && !tags.includes(f));
     });
+    const sub = document.querySelector(".work__sub");
+    if (sub) sub.classList.toggle("is-hidden", f === "usc" || f === "internship");
   })
 );
 
@@ -74,3 +76,17 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
+
+// 點 email：複製信箱並顯示提示（同時照常開啟郵件程式）
+const emailLink = document.querySelector(".contact__email");
+if (emailLink) {
+  emailLink.addEventListener("click", () => {
+    const email = emailLink.dataset.email;
+    const done = () => {
+      emailLink.textContent = "Copied ✓";
+      emailLink.classList.add("is-copied");
+      setTimeout(() => { emailLink.textContent = email; emailLink.classList.remove("is-copied"); }, 2000);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(done).catch(() => {});
+  });
+}
