@@ -561,3 +561,13 @@ body .cases:not(:has(.case:not(.is-hidden))) { display: none; }
 .city__photo { aspect-ratio: 1 / 1; }
 .cities .city { max-width: 480px; width: 100%; justify-self: center; }
 .about .section__head p.about__intro { max-width: 52ch; font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.5; }
+
+/* ===== MKT 566 analytics ===== */
+.cases--analytics .case__cover--white { background: #fff; }
+.cases--analytics .case__cover--white img { object-fit: contain; padding: .5rem; }
+.cp__steps--wide li { grid-template-columns: 2.5rem 9.5rem minmax(0, 1fr); }
+.cp__gallery--charts figure { margin: 0; }
+.cp__gallery--charts img { aspect-ratio: auto; object-fit: contain; background: #fff; padding: .75rem; }
+.cp__gallery--charts figcaption { margin-top: .5rem; font-size: .88rem; color: var(--muted); }
+.cp__gallery--charts:has(figure:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+@media (max-width: 600px) { .cp__steps--wide li { grid-template-columns: 2rem minmax(0, 1fr); } }

@@ -24,8 +24,10 @@ filters.forEach((btn) =>
       const tags = c.dataset.tags.split(" ");
       c.classList.toggle("is-hidden", f !== "all" && !tags.includes(f));
     });
-    const sub = document.querySelector(".work__sub");
-    if (sub) sub.classList.toggle("is-hidden", f === "usc" || f === "internship");
+    document.querySelectorAll(".work__sub").forEach((sub) => {
+      const tags = (sub.dataset.tags || "").split(" ");
+      sub.classList.toggle("is-hidden", f !== "all" && !tags.includes(f));
+    });
   })
 );
 

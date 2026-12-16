@@ -55,13 +55,14 @@
     <section id="work" class="section">
       <div class="section__head">
         <h2>Featured <em>projects</em></h2>
-        <p>Agency work, plus case studies and research from USC Marshall and NCCU.</p>
+        <p>Agency work, analytics projects, and case studies from USC Marshall and NCCU.</p>
       </div>
 
       <div class="filters" role="tablist">
         <button class="filter is-active" data-filter="all">All</button>
         <button class="filter" data-filter="internship">Internship</button>
         <button class="filter" data-filter="usc">USC Case</button>
+        <button class="filter" data-filter="analytics">USC Analytics</button>
         <button class="filter" data-filter="nccu">NCCU Case</button>
       </div>
 
@@ -121,7 +122,42 @@
         <!-- ===== RESEARCH: PERFUME ===== -->
         </div>
 
-      <div class="work__sub">
+      <div class="work__sub" data-tags="analytics">
+        <h3>USC Analytics</h3>
+        <p>Data projects in R from USC Marshall MKT 566.</p>
+      </div>
+      <div class="cases cases--two cases--analytics">
+        <article class="case case--link" data-tags="analytics">
+          <a class="case__cover case__cover--white" href="#case-meridian"><img src="meridian-quadrant.png" alt="Scatter plot of film reach versus rating, split into four quadrants" loading="lazy" /></a>
+          <div class="case__meta"><span>USC Marshall · MKT 566</span><span>Segmentation</span></div>
+          <h3 class="case__title">Meridian: A 20-Film Streaming Launch</h3>
+          <p class="case__summary">Analyzed 11,725 IMDb films in R to set a quality bar, weigh reach against prestige and build a launch slate averaging 8.19.</p>
+          <a class="case__more" href="#case-meridian">Read the case study</a>
+        </article>
+        <article class="case case--link" data-tags="analytics">
+          <a class="case__cover case__cover--white" href="#case-boxoffice"><img src="boxoffice-genres.svg" alt="Bar chart of how much more each genre earns abroad than Comedy" loading="lazy" /></a>
+          <div class="case__meta"><span>USC Marshall · MKT 566</span><span>Regression</span></div>
+          <h3 class="case__title">Which Films Travel Abroad?</h3>
+          <p class="case__summary">Regression on 3,741 films to find which genres earn the most overseas, and a 10-film slate built on the results.</p>
+          <a class="case__more" href="#case-boxoffice">Read the case study</a>
+        </article>
+        <article class="case case--link" data-tags="analytics">
+          <a class="case__cover case__cover--white" href="#case-segments"><img src="segments-pca.png" alt="Customer clusters plotted on two principal components" loading="lazy" /></a>
+          <div class="case__meta"><span>USC Marshall · MKT 566</span><span>Clustering</span></div>
+          <h3 class="case__title">Two Groups, One Budget</h3>
+          <p class="case__summary">k-means segmentation of 2,208 retail members to decide which two groups get this quarter’s campaign budget.</p>
+          <a class="case__more" href="#case-segments">Read the case study</a>
+        </article>
+        <article class="case case--link" data-tags="analytics">
+          <a class="case__cover case__cover--white" href="#case-lukewarm"><img src="lukewarm-roc.png" alt="ROC curves comparing three classification models" loading="lazy" /></a>
+          <div class="case__meta"><span>USC Marshall · MKT 566</span><span>Machine learning</span></div>
+          <h3 class="case__title">Catching Lukewarm Diners</h3>
+          <p class="case__summary">A text model on 20,000 Yelp reviews that flags at-risk comments so restaurants can follow up (AUC 0.845).</p>
+          <a class="case__more" href="#case-lukewarm">Read the case study</a>
+        </article>
+      </div>
+
+      <div class="work__sub" data-tags="nccu">
         <h3>Earlier work</h3>
         <p>Research and strategy projects from NCCU, Taipei.</p>
       </div>
@@ -386,6 +422,219 @@
             </article>
           </div>
         </section>
+      </div>
+      <div class="cp__foot"><a href="#work" class="back-link">← All work</a></div>
+    </section>
+
+    <!-- ============ CASE: case-meridian ============ -->
+    <section id="case-meridian" class="section view casepage">
+      <a href="#work" class="back-link">← All work</a>
+      <header class="cp__head">
+        <p class="cp__kicker">USC Marshall · MKT 566 · Marketing Analytics</p>
+        <h2>Meridian: Picking a 20-Film <em>Launch</em></h2>
+        <p class="cp__lede">A new streaming service can license 20 films for its 2027 international launch. I analyzed 11,725 IMDb titles in R to decide which ones.</p>
+        <dl class="cp__meta">
+          <div><dt>Data</dt><dd>11,725 IMDb films</dd></div>
+          <div><dt>Methods</dt><dd>Segmentation, trend analysis, sensitivity testing</dd></div>
+          <div><dt>Tools</dt><dd>R (dplyr, ggplot2)</dd></div>
+        </dl>
+      </header>
+
+      <div class="cp__body">
+        <section class="cv__sec">
+          <h3>The Question</h3>
+          <p>Which 20 films bring in subscribers on day one and keep them watching? I was also assigned one genre, Romance, and had to decide how many of the 20 slots it deserves.</p>
+        </section>
+        <section class="cv__sec">
+          <h3>The Approach</h3>
+          <ol class="cp__steps cp__steps--wide">
+            <li><strong>Set the bar</strong><span>Used the median rating (6.5) rather than the mean, because a long tail of poor titles drags the mean down. 5,891 films clear it.</span></li>
+            <li><strong>Reach vs. prestige</strong><span>Split the catalog at median votes and median rating into four groups, and sourced from the 3,275 films high on both.</span></li>
+            <li><strong>Genre trend</strong><span>Tracked Romance ratings since 2000, split by reach. High-reach titles stay near 6.5; low-reach titles have slipped since 2007.</span></li>
+            <li><strong>Stress-test</strong><span>Re-ranked directors at 3, 5 and 8 minimum films. Only Christopher Nolan stayed in the top 10 every time, so a one-list ranking is not enough to sign anyone.</span></li>
+            <li><strong>Genre pairs</strong><span>Mapped ratings for every pair of the top 10 genres: buy Biography + Comedy and Drama + Romance, avoid Horror pairings.</span></li>
+          </ol>
+        </section>
+        <section class="cv__sec">
+          <h3>Key Results</h3>
+          <div class="cp__kpis cp__kpis--3">
+            <div><strong>8.19</strong>average rating of the final 20-film slate</div>
+            <div><strong>17.5M</strong>combined IMDb votes across the slate</div>
+            <div><strong>4 of 20</strong>slots kept for Romance, all high-reach titles</div>
+          </div>
+        </section>
+        <section class="cv__sec">
+          <h3>The Recommendation</h3>
+          <p>Launch with 20 post-2010 films rated 7.8 to 8.5, from <em>Parasite</em> and <em>Django Unchained</em> to <em>Marriage Story</em>. Lead launch marketing with the high-reach titles, and place the four Romance films in personalized rows to keep subscribers watching.</p>
+        </section>
+        <section class="cv__sec">
+          <h3>Arguing Against Myself</h3>
+          <p>The brief asked for the chart a skeptical colleague would bring to the meeting. Mine showed that the Romance titles have a median of about 281K votes, roughly a quarter of the rest of the slate. I kept them for catalog balance, but moved them out of the launch campaign.</p>
+        </section>
+      </div>
+
+      <div class="cp__gallery cp__gallery--charts">
+        <figure><img src="meridian-quadrant.png" alt="Reach versus quality quadrant chart" loading="lazy" /><figcaption>Reach vs. quality: four groups split at the medians</figcaption></figure>
+        <figure><img src="meridian-romance.png" alt="Romance rating trend by reach" loading="lazy" /><figcaption>Romance ratings over time, by audience reach</figcaption></figure>
+        <figure><img src="meridian-directors.png" alt="Top 10 directors under three thresholds" loading="lazy" /><figcaption>Director rankings change with the minimum-film rule</figcaption></figure>
+        <figure><img src="meridian-heatmap.png" alt="Genre pair heatmap" loading="lazy" /><figcaption>Average rating for every genre pair</figcaption></figure>
+      </div>
+      <div class="cp__foot"><a href="#work" class="back-link">← All work</a></div>
+    </section>
+
+    <!-- ============ CASE: case-boxoffice ============ -->
+    <section id="case-boxoffice" class="section view casepage">
+      <a href="#work" class="back-link">← All work</a>
+      <header class="cp__head">
+        <p class="cp__kicker">USC Marshall · MKT 566 · Marketing Analytics</p>
+        <h2>Which Films <em>Travel</em>?</h2>
+        <p class="cp__lede">A studio’s international division gets to shape next year’s 10-film slate. Using 3,741 films, I modeled which genres earn the biggest share of their box office abroad.</p>
+        <dl class="cp__meta">
+          <div><dt>Data</dt><dd>3,741 films</dd></div>
+          <div><dt>Methods</dt><dd>Linear and logistic regression</dd></div>
+          <div><dt>Tools</dt><dd>R (stargazer)</dd></div>
+        </dl>
+      </header>
+
+      <div class="cp__body">
+        <section class="cv__sec">
+          <h3>The Question</h3>
+          <p>Which genres earn the most outside the US, and how should that shape a 10-film slate for an international-first studio?</p>
+        </section>
+        <section class="cv__sec">
+          <h3>The Approach</h3>
+          <ol class="cp__steps cp__steps--wide">
+            <li><strong>Check the data</strong><span>Domestic plus foreign equals worldwide for nearly every film, so I modeled foreign share instead of raw totals. I dropped 1,064 films with no US release, since their foreign share is 100% by definition.</span></li>
+            <li><strong>Genre effects</strong><span>Regressed foreign share on genre, language and release year, with Comedy as the baseline.</span></li>
+            <li><strong>Compare models</strong><span>A richer model explained more (R² 0.58 vs. 0.40), but I built the slate on the simpler model.</span></li>
+            <li><strong>Predict</strong><span>A logistic model predicts whether a film earns more abroad than at home: right 69% of the time vs. 55% for always guessing the common outcome. I set the cut-off at 0.40, because missing a global hit costs more than a false alarm.</span></li>
+          </ol>
+        </section>
+        <section class="cv__sec">
+          <h3>Key Results</h3>
+          <div class="cp__kpis cp__kpis--3">
+            <div><strong>+16.8 pts</strong>more revenue share abroad for Adventure vs. Comedy</div>
+            <div><strong>6.0×</strong>higher odds that an Adventure film earns more abroad</div>
+            <div><strong>+13.7 pts</strong>rise in foreign share over 25 years</div>
+          </div>
+        </section>
+        <section class="cv__sec">
+          <h3>The Recommendation</h3>
+          <p>Make 4 Adventure, 3 Animation and 3 Action films, and give up Comedy. These genres travel best and also earn the most at home. The main risk is cost: they are the most expensive films to make, and the data has no budgets to check profit.</p>
+        </section>
+      </div>
+
+      <div class="cp__gallery cp__gallery--charts">
+        <figure><img src="boxoffice-genres.svg" alt="Bar chart of genre effects on foreign share" loading="lazy" /><figcaption>How much more each genre earns abroad than Comedy</figcaption></figure>
+      </div>
+      <div class="cp__foot"><a href="#work" class="back-link">← All work</a></div>
+    </section>
+
+    <!-- ============ CASE: case-segments ============ -->
+    <section id="case-segments" class="section view casepage">
+      <a href="#work" class="back-link">← All work</a>
+      <header class="cp__head">
+        <p class="cp__kicker">USC Marshall · MKT 566 · Marketing Analytics</p>
+        <h2>Two Groups, One <em>Budget</em></h2>
+        <p class="cp__lede">A retailer sends the same promotions to every member, but this quarter it can fund campaigns for only two groups. I segmented 2,208 members to decide where the money goes.</p>
+        <dl class="cp__meta">
+          <div><dt>Data</dt><dd>2,208 retail members</dd></div>
+          <div><dt>Methods</dt><dd>k-means clustering, PCA</dd></div>
+          <div><dt>Tools</dt><dd>R</dd></div>
+        </dl>
+      </header>
+
+      <div class="cp__body">
+        <section class="cv__sec">
+          <h3>The Question</h3>
+          <p>Which customer groups exist in the membership base, and which two are worth a paid campaign this quarter?</p>
+        </section>
+        <section class="cv__sec">
+          <h3>The Approach</h3>
+          <ol class="cp__steps cp__steps--wide">
+            <li><strong>Clean</strong><span>Removed members with missing income, impossible ages (115+), a $666,666 income outlier and junk marital-status values.</span></li>
+            <li><strong>Pick variables</strong><span>Age, total spend, purchases, recency and children. I dropped income because it moves with spend (r = 0.79), then scaled all five.</span></li>
+            <li><strong>Cluster</strong><span>Ran k-means for 2 to 8 groups and chose 4, where the elbow flattens.</span></li>
+            <li><strong>Validate</strong><span>Checked campaign response, which the clusters never saw, and plotted the groups on two principal components (63% of the variation).</span></li>
+          </ol>
+        </section>
+        <section class="cv__sec">
+          <h3>Key Results</h3>
+          <div class="cp__kpis cp__kpis--3">
+            <div><strong>24.3%</strong>campaign response from Younger Premium Buyers, the highest</div>
+            <div><strong>$1,299</strong>their average spend, also the highest</div>
+            <div><strong>2.8×</strong>their response rate vs. the least responsive group</div>
+          </div>
+        </section>
+        <section class="cv__sec">
+          <h3>The Recommendation</h3>
+          <p>Fund the <strong>Younger Premium Buyers</strong> with early access to a premium seasonal collection, and the <strong>Older High-Value Buyers</strong> ($1,003 average spend, 18.8% response) with a VIP retention offer. Keep the two lower-value groups on the regular newsletter at no extra cost. Before spending, test with a holdout group to make sure these buyers would not have purchased anyway.</p>
+        </section>
+        <section class="cv__sec">
+          <h3>The Four Groups</h3>
+          <ul class="cp__list">
+            <li><strong>Younger Premium Buyers (449):</strong> about 38 years old, highest spend and purchases, fewest children.</li>
+            <li><strong>Older High-Value Buyers (574):</strong> about 58, high spend and the most recent purchases.</li>
+            <li><strong>Established Family Buyers (480):</strong> about 51, most children at home, low spend.</li>
+            <li><strong>Younger Low-Activity Buyers (705):</strong> the largest group, with the lowest spend and fewest purchases.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="cp__gallery cp__gallery--charts">
+        <figure><img src="segments-pca.png" alt="Clusters in PCA space" loading="lazy" /><figcaption>The four groups on two principal components</figcaption></figure>
+        <figure><img src="segments-elbow.png" alt="Elbow plot" loading="lazy" /><figcaption>Elbow plot used to choose four groups</figcaption></figure>
+        <figure><img src="segments-corr.png" alt="Correlation plot" loading="lazy" /><figcaption>Correlations used to drop overlapping variables</figcaption></figure>
+      </div>
+      <div class="cp__foot"><a href="#work" class="back-link">← All work</a></div>
+    </section>
+
+    <!-- ============ CASE: case-lukewarm ============ -->
+    <section id="case-lukewarm" class="section view casepage">
+      <a href="#work" class="back-link">← All work</a>
+      <header class="cp__head">
+        <p class="cp__kicker">USC Marshall · MKT 566 · Marketing Analytics</p>
+        <h2>Catching <em>Lukewarm</em> Diners</h2>
+        <p class="cp__lede">Diners who are only lukewarm rarely complain. They just don’t come back. I built a text model on 20,000 Yelp reviews that flags these comments so managers can follow up within a day.</p>
+        <dl class="cp__meta">
+          <div><dt>Data</dt><dd>20,000 Yelp reviews</dd></div>
+          <div><dt>Methods</dt><dd>TF-IDF, logistic regression, random forest, XGBoost</dd></div>
+          <div><dt>Tools</dt><dd>R</dd></div>
+        </dl>
+      </header>
+
+      <div class="cp__body">
+        <section class="cv__sec">
+          <h3>The Question</h3>
+          <p>Managers can follow up on only about 10% of incoming comments. Which ones should they call? Using 3-star reviews as a stand-in for lukewarm diners, I built a model to rank them.</p>
+        </section>
+        <section class="cv__sec">
+          <h3>The Approach</h3>
+          <ol class="cp__steps cp__steps--wide">
+            <li><strong>Audit for leakage</strong><span>Kept only information that exists when a comment arrives. A reviewer’s average stars matched the review itself 98% of the time for one-review users, so it had to go.</span></li>
+            <li><strong>Build features</strong><span>TF-IDF words and phrases, plus review length and exclamation marks: longer reviews were more often lukewarm (7% to 18%), and more exclamation marks meant fewer.</span></li>
+            <li><strong>Compare models</strong><span>Accuracy was misleading, since never flagging anything already scores 88%. I compared models on AUC instead, and XGBoost led at 0.845.</span></li>
+            <li><strong>Set the cut-off</strong><span>Flagged the top 10% of comments to match manager capacity, instead of the default 0.5 cut-off.</span></li>
+          </ol>
+        </section>
+        <section class="cv__sec">
+          <h3>Key Results</h3>
+          <div class="cp__kpis cp__kpis--3">
+            <div><strong>0.845</strong>AUC, the best of three models</div>
+            <div><strong>4 in 10</strong>lukewarm diners caught, vs. about 1 in 10 at the default cut-off</div>
+            <div><strong>5 in 10</strong>flagged comments that are truly lukewarm</div>
+          </div>
+        </section>
+        <section class="cv__sec">
+          <h3>The Recommendation</h3>
+          <p>Ship the feature, flagging the top 10% of comments. The strongest signals, words like “but”, “average” and “decent”, match how mixed feelings sound. Run a small pilot first to check whether manager follow-ups actually bring diners back.</p>
+        </section>
+      </div>
+
+      <div class="cp__gallery cp__gallery--charts">
+        <figure><img src="lukewarm-roc.png" alt="ROC curves for three models" loading="lazy" /><figcaption>ROC curves for the three models on the test set</figcaption></figure>
+        <figure><img src="lukewarm-length.png" alt="Lukewarm share by review length" loading="lazy" /><figcaption>Longer reviews are more often lukewarm</figcaption></figure>
+        <figure><img src="lukewarm-exclaim.png" alt="Lukewarm share by exclamation marks" loading="lazy" /><figcaption>More exclamation marks, fewer lukewarm reviews</figcaption></figure>
       </div>
       <div class="cp__foot"><a href="#work" class="back-link">← All work</a></div>
     </section>
